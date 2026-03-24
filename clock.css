@@ -1,0 +1,230 @@
+body {
+    font-family: "Hachi Maru Pop", cursive;
+    font-weight: 700;
+    font-style: normal;
+    color: white;
+    background: #dbf4ff;
+    background: linear-gradient(90deg, rgba(219, 244, 255, 1) 0%, rgba(255, 224, 247, 1) 100%);
+}
+
+h1 {
+    text-align: center;
+}
+
+.carrenttimetitle {
+    color: #ffc0e3;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.description {
+    padding: 20px 40px 29px;
+    border-radius: 20px;
+    background-color: #9cd7ff;
+    line-height: 2em;
+    outline-offset: -4px;
+    outline: 4px solid white;
+    margin: 15px;
+}
+
+.title {
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.clockbox {
+    background: center / cover no-repeat url(img/08131.jpg);
+    width: 250px;
+    height: 300px;
+    position: relative;
+}
+
+.rt,
+.et {
+    left: 45px;
+    position: absolute;
+
+    span {
+        font-size: 30pt;
+    }
+
+    em {
+        font-style: normal;
+    }
+}
+
+.rt {
+    top: 30px;
+
+    em {
+        margin-left: 5px;
+        font-size: 20pt;
+    }
+}
+
+.et {
+    top: 80px;
+
+    em {
+        margin-right: 5px;
+        font-size: 18px;
+    }
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.tab-buttons {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 20px 0;
+    border-bottom: 4px solid white;
+}
+
+.tab-buttons:first-child {
+    border-right: 4px solid white;
+}
+
+.imputnumber {
+    text-align: center;
+    margin-right: 20px;
+    color: rgb(184, 184, 184);
+
+    em {
+        font-style: normal;
+    }
+
+    @media (max-width: 767px) {
+        margin-right: 0px;
+        margin-bottom: 20px;
+    }
+
+}
+
+.inputyear,
+.inputmonth,
+.inputdate,
+.inputhour,
+.inputminute,
+.inputehour,
+.inputeminute {
+    height: 30px;
+    font-size: 20px;
+    text-align: center;
+    border: 1px solid #ffc0e3;
+    border-radius: 13px;
+    margin-right: 5px;
+
+    @media (max-width: 767px) {
+        margin-bottom: 5px;
+    }
+
+}
+
+.inputmonth,
+.inputdate,
+.inputhour,
+.inputminute,
+.inputehour,
+.inputeminute {
+    width: 50px;
+    margin-left: 5px;
+}
+
+.inputyear {
+    width: 80px;
+}
+
+.tab-box {
+    padding: 0 15px;
+}
+
+.tab {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 20px 0 0;
+    padding: 0px 0px 40px;
+    background-color: white;
+    line-height: 2em;
+    border-radius: 20px;
+    outline-offset: -4px;
+    outline: 4px solid white;
+    overflow: hidden;
+    max-width: 700px;
+    width: 100%;
+}
+
+.sentbutton {
+    width: 65px;
+    height: 30px;
+    font-size: 15px;
+    text-align: center;
+    margin: 0;
+    border-radius: 13px;
+    outline-offset: 0px;
+    outline: 2px solid #ffc0e3;
+    background-color: #ffc0e3;
+    line-height: 1.8em;
+    color: white;
+}
+
+.output {
+    p {
+        height: 30px;
+        font-size: 20px;
+        text-align: center;
+        margin: 0;
+    }
+}
+
+.tab-buttons {
+    background-color: rgb(230, 230, 230);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: white;
+}
+
+.tab-buttons:first-child.active {
+    background-color: #ffc0e3;
+    color: white;
+}
+
+.tab-buttons:nth-child(2).active {
+    background-color: #9cd7ff;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+
+    .flex {
+        @media (max-width: 767px) {
+            flex-direction: column;
+        }
+
+    }
+}
+
+.tab-content.active {
+    display: block;
+}
