@@ -12,7 +12,7 @@ h1 {
 }
 
 .carrenttimetitle {
-    color: #ffc0e3;
+    color: #ff6fbf;
 }
 
 .center {
@@ -31,11 +31,11 @@ h1 {
 .description {
     padding: 20px 40px 29px;
     border-radius: 20px;
-    background-color: #9cd7ff;
     line-height: 2em;
     outline-offset: -4px;
     outline: 4px solid white;
     margin: 15px;
+    background: #a9d9ff;
 }
 
 .title {
@@ -49,6 +49,7 @@ h1 {
     width: 250px;
     height: 300px;
     position: relative;
+    margin-bottom: 50px;
 }
 
 .rt,
@@ -105,17 +106,14 @@ h1 {
 
 .imputnumber {
     text-align: center;
-    margin-right: 20px;
-    color: rgb(184, 184, 184);
+    margin-bottom: 20px;
 
     em {
+        color: rgb(184, 184, 184);
         font-style: normal;
     }
 
-    @media (max-width: 767px) {
-        margin-right: 0px;
-        margin-bottom: 20px;
-    }
+
 
 }
 
@@ -132,6 +130,7 @@ h1 {
     border: 1px solid #ffc0e3;
     border-radius: 13px;
     margin-right: 5px;
+    outline: none;
 
     @media (max-width: 767px) {
         margin-bottom: 5px;
@@ -146,7 +145,33 @@ h1 {
 .inputehour,
 .inputeminute {
     width: 50px;
-    margin-left: 5px;
+}
+
+#year-options,
+#month-options,
+#day-options,
+#hour-options,
+#minute-options {
+    color: rgb(90, 90, 90);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    color: #e357d7;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    color: #e357d7;
+}
+
+input::-webkit-calendar-picker-indicator {
+    width: 0;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
 }
 
 .inputyear {
@@ -190,10 +215,23 @@ h1 {
 
 .output {
     p {
-        height: 30px;
-        font-size: 20px;
+        min-height: 40px;
+        font-size: 40px;
         text-align: center;
-        margin: 0;
+        margin: 50px 0 0;
+        color: #9cd7ff;
+        line-height: 1.5em;
+        position: relative;
+    }
+
+    p:before {
+        content: "計算結果";
+        display: block;
+        font-size: 26px;
+        position: absolute;
+        top: -1.9em;
+        right: calc(50% - 2em);
+        color: #8a8da7;
     }
 }
 
@@ -216,15 +254,24 @@ h1 {
 
 .tab-content {
     display: none;
+    margin: 0 25px;
 
     .flex {
-        @media (max-width: 767px) {
-            flex-direction: column;
-        }
-
+        flex-direction: column;
     }
 }
 
 .tab-content.active {
     display: block;
+}
+
+.calcetime,
+.calcertime {
+    color: rgb(184, 184, 184);
+}
+
+.notice {
+    color: #8a8da7;
+    margin-top: 0;
+    text-align: center;
 }

@@ -42,36 +42,56 @@
                 <p class="tab-buttons" data-target="rt_tab">ET→LT</p>
             </div>
             <div class="tab-content active" id="lt_tab">
+                <p class="notice">すべての枠に数字を入力してください</p>
                 <div class="flex">
-                    <div class="imputnumber"><input type="number" class="inputyear"><em>年</em><input type="number"
-                            class="inputmonth"><em>月</em><input type="number" class="inputdate"><em>日</em><input
-                            type="number" class="inputhour"><em>時</em><input type="number"
-                            class="inputminute"><em>分</em>
-                    </div>
-                    <div class="center">
-                        <p class="inputltsent sentbutton">変換</p>
+                    <div class="imputnumber">
+                        <label>
+                            <input type="number" class="inputyear" list="year-options" placeholder="2026">
+                        </label><em>年</em>
+                        <label>
+                            <input type="number" class="inputmonth" list="month-options" placeholder="1">
+                        </label><em>月</em>
+                        <label>
+                            <input type="number" class="inputdate" list="date-options" placeholder="1">
+                        </label><em>日</em>
+                        <label>
+                            <input type="number" class="inputhour" list="hour-options" placeholder="0">
+                        </label><em>時</em>
+                        <label>
+                            <input type="number" class="inputminute" list="minute-options" placeholder="0">
+                        </label><em>分</em>
                     </div>
                 </div>
+                <div class="center">
+                    <p class="inputltsent sentbutton">変換</p>
+                </div>
                 <div class="output">
-                    <p class="calcetime"></p>
+                    <p class="calcetime">日時を入力してください</p>
                 </div>
             </div>
             <div class="tab-content" id="rt_tab">
+                <p class="notice">すべての枠に数字を入力してください</p>
                 <div class="flex">
                     <div class="imputnumber">
-                        <input type="number" class="inputehour"><em>時</em><input type="number"
-                            class="inputeminute"><em>分</em>
+                        <input type="number" class="inputehour" list="hour-options" placeholder="0"><em>時</em>
+                        <input type="number" class="inputeminute" list="minute-options" placeholder="0"><em>分</em>
                     </div>
                     <div class="center">
                         <p class="inputrtsent sentbutton">変換</p>
                     </div>
                 </div>
                 <div class="output">
-                    <p class="calcertime"></p>
+                    <p class="calcertime">日時を入力してください</p>
                 </div>
             </div>
-
+            <datalist id="year-options"></datalist>
+            <datalist id="month-options"></datalist>
+            <datalist id="date-options"></datalist>
+            <datalist id="hour-options"></datalist>
+            <datalist id="minute-options"></datalist>
         </div>
+
+    </div>
     </div>
     <div class="center">
         <p class="carrenttimetitle">現在の時刻 + ET</p>

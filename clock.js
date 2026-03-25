@@ -122,6 +122,8 @@ function targetETtoRT(targetHour, targetMinute) {
     return targetRealDate;
 }
 
+const calcetime = window.document.querySelector(".calcertime");
+
 const inputrtsent = window.document.querySelector(".inputrtsent");
 inputrtsent.addEventListener("click", () => {
 
@@ -136,7 +138,6 @@ inputrtsent.addEventListener("click", () => {
     const m = targetRealDate.getMinutes().toString().padStart(2, '0');
     const s = targetRealDate.getSeconds().toString().padStart(2, '0');
     const timeString = `${mo}月 ${d}日 ${h}時 ${m}分 ${s}秒`;
-    const calcetime = window.document.querySelector(".calcertime");
 
     if (isNaN(eh) || isNaN(emin)) {
         calcetime.innerHTML = "日時を入力してください";
@@ -162,4 +163,95 @@ tabs.forEach(tab => {
         const targetId = tab.dataset.target;
         document.getElementById(targetId).classList.add('active');
     });
+});
+
+const select_year = document.querySelector("#year-options");
+const select_month = document.querySelector("#month-options");
+const select_day = document.querySelector("#date-options");
+const select_hour = document.querySelector("#hour-options");
+const select_minute = document.querySelector("#minute-options");
+
+function set_year() {
+    // 年を生成(100年分)
+    let today = new Date();
+    let this_year = today.getFullYear();
+    let i;
+    for (i = 1970; i <= this_year; i++) {
+        let op = document.createElement('option');
+        op.value = i;
+        op.text = i;
+        select_year.appendChild(op);
+    }
+}
+function set_month() {
+    // 月を生成(12)
+    let i;
+    for (i = 1; i <= 12; i++) {
+        let op = document.createElement('option');
+        op.value = i;
+        op.text = i;
+        select_month.appendChild(op);
+    }
+}
+
+const clickyear = document.querySelector(".inputyear");
+const clickmonth = document.querySelector(".inputmonth");
+
+function set_day() {
+    // 日の選択肢を一度リセット
+    select_day.innerHTML = '';
+    // 年と月が両方選ばれているかチェック
+    if (clickyear.value !== '' && clickmonth.value !== '') {
+        // その月の最終日を取得
+        // clickmonth.valueが1〜12の場合、Dateの第2引数は「月-1」にする必要がない（0を指定すると前月末になるテクニック）
+        const last_day = new Date(clickyear.value, clickmonth.value, 0).getDate();
+        let i;
+        for (i = 1; i <= last_day; i++) {
+            let op = document.createElement('option');
+            op.value = i;
+            op.text = i;
+            select_day.appendChild(op);
+        }
+    }
+}
+
+function set_hour() {
+    // 時を生成(24)
+    let i;
+    for (i = 0; i < 24; i++) {
+        let op = document.createElement('option');
+        op.value = i;
+        op.text = i;
+        select_hour.appendChild(op);
+    }
+}
+
+function set_minute() {
+    // 分を生成(60)
+    let i;
+    for (i = 0; i < 60; i++) {
+        let op = document.createElement('option');
+        op.value = i;
+        op.text = i;
+        select_minute.appendChild(op);
+    }
+}
+
+
+// load時、年月変更時に実行する
+function selectdate() {
+    set_year();
+    set_month();
+    set_day();
+    set_hour();
+    set_minute();
+}
+
+
+window.onload = selectdate();
+
+
+clickmonth.addEventListener("change", () => {
+    console.log(clickmonth.value);
+    set_day();
 });
